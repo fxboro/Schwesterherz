@@ -68,14 +68,14 @@ export function buildAboutSchema(): Record<string, unknown> {
       {
         "@type": "Person",
         "name": "Tresor",
-        "jobTitle": "Inhaberin & medizinische Fusspflegerin",
+        "jobTitle": "Inhaberin & zertifizierte Fachfusspflegerin",
         "worksFor": { "@id": BUSINESS_ID },
         "image": `${SITE_URL}/images/Tresor_profile.jpg`,
       },
       {
         "@type": "Person",
         "name": "Nenette",
-        "jobTitle": "Inhaberin & medizinische Fusspflegerin",
+        "jobTitle": "Inhaberin & zertifizierte Fachfusspflegerin",
         "worksFor": { "@id": BUSINESS_ID },
         "image": `${SITE_URL}/images/nenette_profile_1.jpg`,
       },

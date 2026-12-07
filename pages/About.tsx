@@ -27,9 +27,9 @@ const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'tresor',
     name: 'Tresor',
-    role: 'Inhaberin & medizinische Fusspflegerin',
+    role: 'Inhaberin & zertifizierte Fachfusspflegerin',
     image: '/images/Tresor_profile.jpg',
-    alt: 'Tresor — Inhaberin & medizinische Fusspflegerin',
+    alt: 'Tresor — Inhaberin & zertifizierte Fachfusspflegerin',
     objectPosition: '50% 0%',
     paragraphs: [
       'Zwei Schwestern, eine Vision – und vermutlich ein Hauch zu viel Kaffee im Vorfeld.',
@@ -46,9 +46,9 @@ const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'nenette',
     name: 'Nenette',
-    role: 'Inhaberin & medizinische Fusspflegerin',
+    role: 'Inhaberin & zertifizierte Fachfusspflegerin',
     image: '/images/nenette_profile_1.jpg',
-    alt: 'Nenette — Inhaberin & medizinische Fusspflegerin',
+    alt: 'Nenette — Inhaberin & zertifizierte Fachfusspflegerin',
     objectPosition: '50% 0%',
     paragraphs: [
       'Nenette verbindet fachliches Know-how mit einer großen Portion Empathie. Sie nimmt sich Zeit für Ihre individuellen Bedürfnisse und garantiert höchste Qualität bei jeder Fußpflege.'
