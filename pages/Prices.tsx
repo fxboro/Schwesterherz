@@ -271,7 +271,7 @@ const Prices: React.FC = () => {
               Jede Behandlung auch als Gutschein erhältlich
             </h2>
             <p className="text-sm text-brand-800 text-pretty">
-              Wähle dein Wunschpaket, füge eine persönliche Widmung hinzu und verschenke echte Entspannung.
+              Wähle dein Wunschpaket im passenden Kartendesign und frage deinen Gutschein direkt zur Abholung im Studio an.
             </p>
           </div>
           <Link

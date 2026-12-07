@@ -353,7 +353,7 @@ const Home: React.FC = () => {
               Zeit für Entspannung verschenken
             </h2>
             <p className="text-stone-600 mb-6 leading-relaxed text-pretty">
-              Ob zum Geburtstag, als kleines Dankeschön oder einfach für einen lieben Menschen: Gestalte deinen individuellen Schwesterherz-Geschenkgutschein mit persönlicher Widmung – als edle Karte im Studio oder digital per PDF.
+              Ob zum Geburtstag, als kleines Dankeschön oder einfach für einen lieben Menschen: Wähle deinen passenden Schwesterherz-Geschenkgutschein und frage deine edle Karte bequem zur Abholung im Studio an.
             </p>
             <Link
               to="/gutscheine"

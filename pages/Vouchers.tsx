@@ -9,7 +9,7 @@ const STEPS = [
     number: '01',
     icon: Sparkles,
     title: '1. Gestalten',
-    text: 'Wähle eine unserer Verwöhnbehandlungen oder einen freien Wertgutschein im passenden Kartendesign und ergänze deine persönliche Widmung.'
+    text: 'Wähle eine unserer Verwöhnbehandlungen oder einen freien Wertgutschein im passenden Kartendesign aus.'
   },
   {
     number: '02',
@@ -20,8 +20,8 @@ const STEPS = [
   {
     number: '03',
     icon: Gift,
-    title: '3. Freude schenken',
-    text: 'Hole deine edel verpackte Geschenkkarte im Studio in Neunkirchen-Seelscheid ab oder erhalte deinen Gutschein bequem digital als PDF.'
+    title: '3. Abholen & Schenken',
+    text: 'Hole deine edel verpackte Geschenkkarte bequem im Studio in Neunkirchen-Seelscheid ab und bezahle direkt vor Ort.'
   }
 ];
 
@@ -43,7 +43,7 @@ const Vouchers: React.FC = () => {
             Zeit für Entspannung verschenken
           </h1>
           <p className="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto leading-relaxed text-pretty">
-            Ob als gedruckte Boutique-Geschenkkarte zur Abholung oder kurzfristig digital per PDF – gestalte jetzt deinen individuellen Wohlfühlgutschein.
+            Wähle deine Wunschbehandlung oder einen flexiblen Wertgutschein im passenden Kartendesign und frage deine edle Geschenkkarte direkt zur Abholung im Studio an.
           </p>
         </div>
       </div>
