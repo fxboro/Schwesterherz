@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import SEO from '../components/SEO';
+import { buildLegalOrFormPageSchema } from '../utils/schema';
 import { CONTACT_INFO } from '../constants';
 import { Download, Mail, CheckCircle2 } from 'lucide-react';
 
@@ -239,6 +240,7 @@ ${formData.vorname} ${formData.name}`;
       <SEO 
         title="Kunden-Erfassungsbogen" 
         description="Füllen Sie unseren Kunden-Erfassungsbogen bequem online aus."
+        schema={buildLegalOrFormPageSchema('Kunden-Erfassungsbogen', '/kunden-erfassungsbogen')}
       />
       <div className="bg-brand-50 min-h-screen py-12 md:py-20">
         <div className="max-w-4xl mx-auto px-4">

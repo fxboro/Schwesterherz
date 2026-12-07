@@ -1,6 +1,7 @@
 import React from 'react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
+import { buildLegalOrFormPageSchema } from '../utils/schema';
 
 const Impressum: React.FC = () => {
   return (
@@ -8,6 +9,7 @@ const Impressum: React.FC = () => {
       <SEO 
         title="Impressum" 
         description="Impressum der Praxis für Fußpflege & Wellness Schwesterherz in Neunkirchen-Seelscheid."
+        schema={buildLegalOrFormPageSchema('Impressum', '/impressum')}
       />
       
       {/* Header */}

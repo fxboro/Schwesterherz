@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
+import { buildPackagesSchema } from '../utils/schema';
 import { PRICES, BOOKING_URL } from '../constants';
 import { PriceCategory } from '../types';
 import { ChevronDown, ChevronUp, Check, Clock, Gift, ArrowRight } from 'lucide-react';
@@ -237,6 +238,7 @@ const Prices: React.FC = () => {
       <SEO 
         title="Pakete & Preise" 
         description="Übersicht unserer Pflegepakete und Preise für medizinische Fußpflege, Kosmetik Behandlungen, Männer-Grooming, Wellness und das Shazay Head Spa Ritual."
+        schema={buildPackagesSchema()}
       />
 
       {/* Page Header — consistent Quiet Luxury editorial styling */}

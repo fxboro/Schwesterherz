@@ -2,6 +2,7 @@ import React from 'react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
 import VoucherConfigurator from '../components/VoucherConfigurator';
+import { buildVoucherSchema } from '../utils/schema';
 import { Sparkles, Send, Gift } from 'lucide-react';
 
 const STEPS = [
@@ -31,6 +32,7 @@ const Vouchers: React.FC = () => {
       <SEO
         title="Gutscheine"
         description="Verschenke wohltuende Entspannung: Gestalte deinen persönlichen Schwesterherz Geschenkgutschein für Fußpflege, Kosmetik oder das Shazay Head Spa Ritual."
+        schema={buildVoucherSchema()}
       />
 
       {/* Quiet Luxury Editorial Header */}

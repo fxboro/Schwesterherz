@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
+import { buildFaqSchema } from '../utils/schema';
 import { FAQS } from '../constants';
 import { ChevronDown } from 'lucide-react';
 
@@ -29,26 +30,12 @@ const FAQ: React.FC = () => {
     });
   };
 
-  // FAQ Schema for Google Rich Results
-  const faqSchema = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": FAQS.map(faq => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
-  });
-
   return (
     <>
       <SEO 
         title="FAQ" 
         description="Häufig gestellte Fragen zu unseren Behandlungen, Terminvereinbarungen und dem Ablauf bei Schwesterherz in Neunkirchen-Seelscheid."
-        schema={faqSchema}
+        schema={buildFaqSchema()}
       />
       <div className="bg-brand-50 py-10 md:py-14">
         <div className="max-w-7xl mx-auto px-4 text-center">

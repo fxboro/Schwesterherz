@@ -2,11 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, MapPin, Mail, Instagram } from 'lucide-react';
 import { NAV_ITEMS, FOOTER_NAV_ITEMS, CONTACT_INFO, BOOKING_URL } from '../constants';
+import { useCookieConsent } from './CookieConsentContext';
 
 const Layout: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { openPreferences } = useCookieConsent();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -337,6 +339,13 @@ const Layout: React.FC = () => {
              <Link to="/kunden-erfassungsbogen" className="text-brand-300/80 hover:text-white transition-all duration-300 hover:underline decoration-accent-500 underline-offset-4 font-medium tracking-wide">Kunden-Erfassungsbogen</Link>
              <Link to="/impressum" className="text-brand-300/80 hover:text-white transition-all duration-300 hover:underline decoration-accent-500 underline-offset-4 font-medium tracking-wide">Impressum</Link>
              <Link to="/datenschutz" className="text-brand-300/80 hover:text-white transition-all duration-300 hover:underline decoration-accent-500 underline-offset-4 font-medium tracking-wide">Datenschutz</Link>
+             <button
+               type="button"
+               onClick={openPreferences}
+               className="text-brand-300/80 hover:text-white transition-all duration-300 hover:underline decoration-accent-500 underline-offset-4 font-medium tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300 rounded-sm"
+             >
+               Cookie-Einstellungen
+             </button>
           </div>
         </div>
       </footer>

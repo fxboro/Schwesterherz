@@ -13,6 +13,9 @@ import Impressum from './pages/Impressum';
 import Gallery from './pages/Gallery';
 import KundenErfassungsbogen from './pages/KundenErfassungsbogen';
 import Vouchers from './pages/Vouchers';
+import NotFound from './pages/NotFound';
+import { CookieConsentProvider, useCookieConsent } from './components/CookieConsentContext';
+import CookieConsentBanner from './components/CookieConsentBanner';
 
 declare global {
   interface Window {
@@ -23,20 +26,21 @@ declare global {
 
 const PageTracker: React.FC = () => {
   const location = useLocation();
+  const { preferences } = useCookieConsent();
 
   useEffect(() => {
-    // Track Google Analytics Pageview
-    if (typeof window.gtag === 'function') {
+    // Track Google Analytics Pageview only with explicit analytics consent
+    if (preferences.analytics && typeof window.gtag === 'function') {
       window.gtag('event', 'page_view', {
         page_path: location.pathname + location.search,
       });
     }
 
-    // Track Facebook Pixel Pageview
-    if (typeof window.fbq === 'function') {
+    // Track Facebook Pixel Pageview only with explicit marketing consent
+    if (preferences.marketing && typeof window.fbq === 'function') {
       window.fbq('track', 'PageView');
     }
-  }, [location]);
+  }, [location, preferences.analytics, preferences.marketing]);
 
   return null;
 };
@@ -44,24 +48,28 @@ const PageTracker: React.FC = () => {
 const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <PageTracker />
-        <Routes>
-          <Route path="/" element={<Layout />}>
-            <Route index element={<Home />} />
-            <Route path="ueber-uns" element={<About />} />
-            <Route path="leistungen" element={<Services />} />
-            <Route path="preise" element={<Prices />} />
-            <Route path="gutscheine" element={<Vouchers />} />
-            <Route path="faq" element={<FAQ />} />
-            <Route path="kontakt" element={<Contact />} />
-            <Route path="datenschutz" element={<Datenschutz />} />
-            <Route path="impressum" element={<Impressum />} />
-            <Route path="galerie" element={<Gallery />} />
-            <Route path="kunden-erfassungsbogen" element={<KundenErfassungsbogen />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <CookieConsentProvider>
+        <BrowserRouter>
+          <PageTracker />
+          <Routes>
+            <Route path="/" element={<Layout />}>
+              <Route index element={<Home />} />
+              <Route path="ueber-uns" element={<About />} />
+              <Route path="leistungen" element={<Services />} />
+              <Route path="preise" element={<Prices />} />
+              <Route path="gutscheine" element={<Vouchers />} />
+              <Route path="faq" element={<FAQ />} />
+              <Route path="kontakt" element={<Contact />} />
+              <Route path="datenschutz" element={<Datenschutz />} />
+              <Route path="impressum" element={<Impressum />} />
+              <Route path="galerie" element={<Gallery />} />
+              <Route path="kunden-erfassungsbogen" element={<KundenErfassungsbogen />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+          <CookieConsentBanner />
+        </BrowserRouter>
+      </CookieConsentProvider>
     </MotionConfig>
   );
 };

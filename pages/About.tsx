@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
+import { buildAboutSchema } from '../utils/schema';
 import { HeartHandshake, ShieldCheck, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface TeamTag {
@@ -93,6 +94,7 @@ const About: React.FC = () => {
       <SEO 
         title="Über Uns" 
         description="Lernen Sie Tresor, Nenette und Marina kennen – Ihre Expertinnen für Fußpflege, Kosmetologie und Wellness bei Schwesterherz in Neunkirchen-Seelscheid."
+        schema={buildAboutSchema()}
       />
       <div className="bg-brand-50 py-10 md:py-14">
         <motion.div 

@@ -1,12 +1,15 @@
 import React, { useState, useRef } from 'react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
+import { buildContactSchema } from '../utils/schema';
 import { CONTACT_INFO } from '../constants';
-import { MapPin, Phone, Mail, Clock, AlertCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, AlertCircle, ExternalLink, ShieldCheck } from 'lucide-react';
+import { useCookieConsent } from '../components/CookieConsentContext';
 
 type FieldName = 'name' | 'email' | 'phone' | 'message';
 
 const Contact: React.FC = () => {
+  const { preferences, setCategoryConsent } = useCookieConsent();
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [formData, setFormData] = useState({
     name: '',
@@ -122,6 +125,7 @@ const Contact: React.FC = () => {
       <SEO 
         title="Kontakt & Termin" 
         description="Vereinbaren Sie einen Termin bei Schwesterherz in Neunkirchen-Seelscheid. Hier finden Sie unsere Adresse, Telefonnummer und Öffnungszeiten."
+        schema={buildContactSchema()}
       />
       <div className="bg-brand-50 py-10 md:py-14">
         <div className="max-w-7xl mx-auto px-4 text-center">
@@ -362,19 +366,70 @@ const Contact: React.FC = () => {
           </div>
         </div>
 
-        {/* Google Maps Embed */}
-        <div className="mt-10 md:mt-12 rounded-3xl overflow-hidden h-[400px] shadow-lg border border-brand-100 relative bg-stone-100">
-          <iframe 
-            src={`https://maps.google.com/maps?q=${encodeURIComponent(CONTACT_INFO.address)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
-            width="100%" 
-            height="100%" 
-            style={{ border: 0 }} 
-            allowFullScreen={false} 
-            loading="lazy" 
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Google Maps Standort"
-            className="absolute inset-0 w-full h-full"
-          ></iframe>
+        {/* Google Maps Embed (Privacy Façade Pattern) */}
+        <div className="mt-10 md:mt-12 space-y-3">
+          <div className="rounded-3xl overflow-hidden min-h-[340px] sm:h-[400px] shadow-lg border border-brand-100 relative bg-brand-50 flex items-center justify-center">
+            {preferences.externalMedia ? (
+              <iframe 
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(CONTACT_INFO.address)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+                width="100%" 
+                height="100%" 
+                style={{ border: 0 }} 
+                allowFullScreen={false} 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Google Maps Standort"
+                className="absolute inset-0 w-full h-full"
+              ></iframe>
+            ) : (
+              <div className="max-w-lg mx-auto px-6 py-10 text-center space-y-4">
+                <div className="w-12 h-12 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center mx-auto">
+                  <MapPin size={22} aria-hidden="true" />
+                </div>
+                <div>
+                  <h2 className="font-display font-semibold text-2xl text-brand-950">
+                    Standort in Neunkirchen-Seelscheid
+                  </h2>
+                  <p className="text-sm font-medium text-brand-800 mt-1">
+                    {CONTACT_INFO.address}
+                  </p>
+                </div>
+                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  Zum Schutz Ihrer Privatsphäre wird die interaktive Google-Maps-Karte erst nach Ihrer Einwilligung geladen. Beim Laden werden Verbindungsdaten (z. B. Ihre IP-Adresse) an Google übertragen.
+                </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setCategoryConsent('externalMedia', true)}
+                    className="w-full sm:w-auto min-h-[48px] bg-brand-900 hover:bg-brand-800 text-white font-semibold text-sm px-6 py-3 rounded-full shadow-sm transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-900"
+                  >
+                    <ShieldCheck size={16} aria-hidden="true" />
+                    Google Maps laden
+                  </button>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_INFO.address)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto min-h-[48px] bg-white hover:bg-brand-100 border border-brand-300 text-brand-950 font-semibold text-sm px-6 py-3 rounded-full transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800"
+                  >
+                    In Google Maps öffnen
+                    <ExternalLink size={15} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
+          {preferences.externalMedia && (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setCategoryConsent('externalMedia', false)}
+                className="text-xs font-medium text-stone-600 hover:text-brand-900 underline underline-offset-4 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800 rounded-sm"
+              >
+                Google Maps wieder deaktivieren
+              </button>
+            </div>
+          )}
         </div>
       </Section>
     </>

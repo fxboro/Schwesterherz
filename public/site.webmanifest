@@ -1,0 +1,17 @@
+{
+  "name": "Schwesterherz – Fußpflege & Head Spa",
+  "short_name": "Schwesterherz",
+  "description": "Professionelle Fußpflege nach medizinischer Art, Wellness-Fußpflege, Shazay Head Spa Ritual und Kosmetik in Neunkirchen-Seelscheid.",
+  "lang": "de",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF9F8",
+  "theme_color": "#422A24",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

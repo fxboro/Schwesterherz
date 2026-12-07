@@ -1,6 +1,7 @@
 import React from 'react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
+import { buildServicesSchema } from '../utils/schema';
 import { SERVICES, BOOKING_URL } from '../constants';
 import { Check, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -54,6 +55,7 @@ const Services: React.FC = () => {
       <SEO 
         title="Leistungen" 
         description="Entdecken Sie unsere Leistungen: Professionelle Fußpflege & Wohlfühlpflege, Wellness-Fußpflege, Shazay Head Spa Ritual, Kosmetik Behandlungen und Waxing."
+        schema={buildServicesSchema()}
       />
       <div className="bg-brand-50 py-8 md:py-10">
         <div className="max-w-7xl mx-auto px-4 text-center">

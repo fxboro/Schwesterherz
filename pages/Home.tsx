@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
 import { SERVICES, TESTIMONIALS, BOOKING_URL } from '../constants';
+import { buildHomePageSchema } from '../utils/schema';
 
 const HERO_SLIDES = [
   {
@@ -39,24 +40,10 @@ const Home: React.FC = () => {
   return (
     <>
       <SEO 
-        title="Startseite" 
-        description="Schwesterherz in Neunkirchen-Seelscheid bietet Fußpflege nach medizinischer Art und das luxuriöse Shazay Head Spa Ritual für Ihre Entspannung."
-        schema={JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "HealthAndBeautyBusiness",
-          "name": "Schwesterherz",
-          "image": "https://schwesterherz-solingen.de/images/Foot_care_03.png",
-          "@id": "",
-          "url": "https://schwesterherz-solingen.de",
-          "telephone": "+49 1525 5892182",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Zeithstrasse 111",
-            "addressLocality": "Neunkirchen-Seelscheid",
-            "postalCode": "53819",
-            "addressCountry": "DE"
-          }
-        })}
+        title="Schwesterherz | Fußpflege & Shazay Head Spa in Neunkirchen-Seelscheid" 
+        exactTitle
+        description="Schwesterherz in Neunkirchen-Seelscheid bietet professionelle Fußpflege nach medizinischer Art, Wellness-Fußpflege, Kosmetik und das luxuriöse Shazay Head Spa Ritual."
+        schema={buildHomePageSchema()}
       />
       {/* Hero Section */}
       <section
@@ -74,8 +61,11 @@ const Home: React.FC = () => {
             <img 
               src={slide.image} 
               alt={slide.alt} 
+              width={1024}
+              height={1024}
               fetchPriority={index === 0 ? 'high' : 'low'}
-              loading={index === 0 ? 'eager' : 'lazy'}
+              loading={index === 0 ? undefined : 'lazy'}
+              decoding="async"
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -176,6 +166,8 @@ const Home: React.FC = () => {
               <img
                 src="/images/Head_massage_01.png"
                 alt="Entspannende Atmosphäre im Head Spa"
+                width={1024}
+                height={1024}
                 loading="lazy"
                 decoding="async"
                 className="aspect-[4/3] max-h-[340px] sm:max-h-[360px] w-full object-cover object-center rounded-2xl luxury-card-shadow block"
@@ -219,7 +211,7 @@ const Home: React.FC = () => {
       {/* Feature: Shazay Head Spa Ritual */}
       <Section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
-           <img src="/images/Head_massage_bed_01.png" alt="" className="w-full h-full object-cover opacity-5" aria-hidden="true" />
+           <img src="/images/Head_massage_bed_01.png" alt="" width={1024} height={1024} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-5" aria-hidden="true" />
         </div>
         <div className="grid md:grid-cols-2 gap-12 items-center">
            <div className="order-2 md:order-1">
@@ -230,6 +222,10 @@ const Home: React.FC = () => {
                  viewport={{ once: true, margin: "-50px" }}
                  transition={{ duration: 0.8, ease: "easeOut" }}
                  src="/images/Head_massage_bed_01.png" 
+                 width={1024}
+                 height={1024}
+                 loading="lazy"
+                 decoding="async"
                  className="rounded-2xl luxury-card-shadow mt-8 border-4 border-white w-full h-auto object-cover" 
                  alt="Head Spa Behandlung" 
                />
@@ -239,6 +235,10 @@ const Home: React.FC = () => {
                  viewport={{ once: true, margin: "-50px" }}
                  transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
                  src="/images/Spa_01.png" 
+                 width={1024}
+                 height={1024}
+                 loading="lazy"
+                 decoding="async"
                  className="rounded-2xl luxury-card-shadow mb-8 border-4 border-white w-full h-auto object-cover" 
                  alt="Entspannende Atmosphäre" 
                />

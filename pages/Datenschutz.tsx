@@ -1,13 +1,17 @@
 import React from 'react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
+import { buildLegalOrFormPageSchema } from '../utils/schema';
+import { useCookieConsent } from '../components/CookieConsentContext';
 
 const Datenschutz: React.FC = () => {
+  const { preferences, hasMadeChoice, openPreferences, rejectAll } = useCookieConsent();
   return (
     <>
       <SEO 
         title="Datenschutzerklärung" 
         description="Datenschutzerklärung der Praxis für Fußpflege & Wellness Schwesterherz in Neunkirchen-Seelscheid."
+        schema={buildLegalOrFormPageSchema('Datenschutzerklärung', '/datenschutz')}
       />
       
       {/* Header */}
@@ -127,6 +131,46 @@ const Datenschutz: React.FC = () => {
               <a href="mailto:info@sh-pflegeoase.de" className="text-brand-700 font-bold hover:text-brand-900 transition-colors text-lg">
                 info@sh-pflegeoase.de
               </a>
+            </div>
+          </section>
+
+          <section id="cookies">
+            <h2 className="text-2xl font-display font-bold text-brand-900 mb-4">10. Cookies, Sitzungsverwaltung &amp; Widerruf (Opt-Out)</h2>
+            <p className="mb-4">
+              Wir verwenden ein technisch notwendiges Sitzungscookie (<code>sh_consent</code>, Laufzeit: 180 Tage, <code>SameSite=Lax</code>), um Ihre Einwilligungs- und Opt-Out-Entscheidung zu speichern. Optionale Kategorien (<strong>Externe Medien / Google Maps</strong>, <strong>Statistik &amp; Analyse</strong> sowie <strong>Marketing</strong>) sind standardmäßig deaktiviert und werden erst nach Ihrer ausdrücklichen Zustimmung aktiviert.
+            </p>
+            <p className="mb-4">
+              Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft anpassen oder vollständig widerrufen (Opt-Out). Bei einem Opt-Out werden gesetzte Analyse- und Marketing-Cookies aktiv gelöscht und externe Einbettungen wieder deaktiviert.
+            </p>
+            <div className="bg-brand-50 p-5 sm:p-6 rounded-xl border border-brand-200 space-y-4">
+              <div className="text-sm text-stone-700">
+                <strong className="text-brand-900">Aktueller Status:</strong>{' '}
+                {hasMadeChoice ? (
+                  <>
+                    Externe Medien: <strong>{preferences.externalMedia ? 'Aktiv' : 'Aus'}</strong> · Statistik:{' '}
+                    <strong>{preferences.analytics ? 'Aktiv' : 'Aus'}</strong> · Marketing:{' '}
+                    <strong>{preferences.marketing ? 'Aktiv' : 'Aus'}</strong>
+                  </>
+                ) : (
+                  'Standard (nur technisch notwendige Cookies aktiv)'
+                )}
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onClick={openPreferences}
+                  className="min-h-[48px] bg-brand-900 hover:bg-brand-800 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-900"
+                >
+                  Cookie-Einstellungen öffnen
+                </button>
+                <button
+                  type="button"
+                  onClick={rejectAll}
+                  className="min-h-[48px] bg-white hover:bg-brand-100 border border-brand-400 text-brand-950 font-semibold text-sm px-5 py-3 rounded-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800"
+                >
+                  Alle optionalen Cookies sofort deaktivieren (Opt-Out)
+                </button>
+              </div>
             </div>
           </section>
 

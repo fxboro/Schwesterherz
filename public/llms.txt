@@ -1,0 +1,31 @@
+# Schwesterherz – Deine Oase für Schönheit & Entspannung
+
+> Boutique-Studio für professionelle Fußpflege nach medizinischer Art, Wellness-Fußpflege, exklusives Shazay Head Spa Ritual, Kosmetikbehandlungen, Männerkosmetik und Waxing in Neunkirchen-Seelscheid, Deutschland.
+
+## Kerninformationen
+- **Website**: https://sh-pflegeoase.de
+- **Vollständige Wissensbasis (Markdown)**: https://sh-pflegeoase.de/llms-full.txt
+- **Adresse**: Zeithstrasse 111, 53819 Neunkirchen-Seelscheid, Deutschland
+- **Telefon**: +49 1525 5892182
+- **E-Mail**: info@sh-pflegeoase.de
+- **Öffnungszeiten**: Mo–Fr 9–18 Uhr, Sa nach Vereinbarung
+- **Online-Terminbuchung (Terminpanda)**: https://terminpanda.de/anbieter/SchwesterherzDeineOasefrSchnheitundEntspannung+aey6uw
+- **Instagram**: https://www.instagram.com/schwesterherzfusspflege
+
+## Seiten & Inhalte
+- [Startseite](https://sh-pflegeoase.de/): Überblick über Studio, Hauptleistungen (Fußpflege, Wellness-Fußpflege, Shazay Head Spa Ritual), Kundenstimmen und Geschenkgutscheine.
+- [Leistungen](https://sh-pflegeoase.de/leistungen): Alle Behandlungsbereiche inklusive professioneller Fußpflege & Wohlfühlpflege, Wellness-Fußpflege, Shazay Head Spa Ritual, Kosmetik Behandlungen (*Glow Relax*, *Beauty Balance*, *Timeless Beauty*, *Wellnessextra*, *Männersache*) und Waxing.
+- [Pakete & Preise](https://sh-pflegeoase.de/preise): Detaillierte Pakete, Behandlungsabläufe und mobile Fußpflege-Konditionen (Anfahrtspauschalen).
+- [Gutscheine](https://sh-pflegeoase.de/gutscheine): Interaktiver Geschenkgutschein-Konfigurator für Behandlungen oder Wertgutscheine ab 10 € (Abholung & Bezahlung im Studio in Neunkirchen-Seelscheid, Anfrage per E-Mail mit Bestätigung).
+- [Über uns](https://sh-pflegeoase.de/ueber-uns): Vorstellung des Teams (Tresor, Nenette und Marina Tomic) sowie Studio-Philosophie und Hygienestandards.
+- [Galerie](https://sh-pflegeoase.de/galerie): Impressionen aus dem Studio, Behandlungsräumen, Fußpflege und Shazay Head Spa.
+- [FAQ](https://sh-pflegeoase.de/faq): Häufig gestellte Fragen zu Fußpflege, Behandlungsdauer, Terminabsage (mindestens 24 Stunden vorher) und dem Ablauf des Shazay Head Spa Rituals.
+- [Kontakt & Termin](https://sh-pflegeoase.de/kontakt): Adresse, Anfahrt, Öffnungszeiten, Telefon, E-Mail und Kontaktformular.
+- [Kunden-Erfassungsbogen](https://sh-pflegeoase.de/kunden-erfassungsbogen): Digitaler Anamnese- und Erfassungsbogen vor dem Termin.
+- [Impressum](https://sh-pflegeoase.de/impressum): Gesetzliche Anbieterkennzeichnung gemäß § 5 TMG.
+- [Datenschutz](https://sh-pflegeoase.de/datenschutz): Informationen zur Datenverarbeitung nach DSGVO.
+
+## Aktionen für Besucher & KI-Agenten
+- **Termin buchen**: Direkt online über [Terminpanda](https://terminpanda.de/anbieter/SchwesterherzDeineOasefrSchnheitundEntspannung+aey6uw) oder telefonisch unter `+49 1525 5892182` (Kosmetikbehandlungen ausschließlich nach vorheriger Terminvereinbarung).
+- **Geschenkgutschein anfragen**: Auf [https://sh-pflegeoase.de/gutscheine](https://sh-pflegeoase.de/gutscheine) Behandlung oder Wert (ab 10 €) sowie Kartendesign (*Champagner & Kaschmir*, *Espresso & Gold*, *Salbei & Ruhe*) wählen und per E-Mail anfragen. Abholung und Bezahlung erfolgen im Studio; Gutscheine sind 3 Jahre gültig.
+- **Mobile Fußpflege**: Anfahrtspauschale ab 10 km: 5 €, ab 20 km: 10 €.

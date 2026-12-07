@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
+import { buildGallerySchema } from '../utils/schema';
 
 interface GalleryItem {
   src: string;
@@ -95,6 +96,7 @@ const Gallery: React.FC = () => {
       <SEO
         title="Galerie"
         description="Einblicke in unsere Praxis Schwesterherz in Neunkirchen-Seelscheid. Sehen Sie Impressionen unserer Fußpflege und unseres Head Spas."
+        schema={buildGallerySchema()}
       />
       <div className="bg-brand-50 py-10 md:py-14">
         <div className="max-w-7xl mx-auto px-4 text-center">
