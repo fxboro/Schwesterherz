@@ -84,6 +84,8 @@ const VoucherConfigurator: React.FC = () => {
   const [phone, setPhone] = useState<string>('');
   const [botField, setBotField] = useState<string>('');
   const [formStatus, setFormStatus] = useState<FormStatus>('idle');
+  const [submittedEmail, setSubmittedEmail] = useState<string>('');
+  const [referenceId, setReferenceId] = useState<string>('');
   const [errors, setErrors] = useState<{ email?: string; phone?: string; customAmount?: string }>({});
   const [touched, setTouched] = useState<{ email?: boolean; phone?: boolean; customAmount?: boolean }>({});
 
@@ -111,6 +113,8 @@ const VoucherConfigurator: React.FC = () => {
   const resetSubmissionStatus = () => {
     if (formStatus !== 'idle') {
       setFormStatus('idle');
+      setSubmittedEmail('');
+      setReferenceId('');
     }
   };
 
@@ -198,36 +202,36 @@ const VoucherConfigurator: React.FC = () => {
     }
 
     setFormStatus('sending');
+    const cleanEmail = email.trim();
+    const cleanPhone = phone.trim();
+
     try {
-      const isLocalHost =
-        typeof window !== 'undefined' &&
-        (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-
-      if (isLocalHost) {
-        throw new Error('Netlify Forms endpoint is unavailable in local dev preview.');
-      }
-
-      const payload = new URLSearchParams({
-        'form-name': 'gutschein',
-        voucherType: voucherType === 'treatment' ? 'Behandlung' : 'Wertgutschein',
-        selection: selectionSummary,
-        design: activeDesign.label,
-        delivery: PICKUP_LABEL,
-        email: email.trim(),
-        phone: phone.trim(),
-        'bot-field': botField
-      });
-
-      const response = await fetch('/', {
+      const response = await fetch('/.netlify/functions/voucher-order', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: payload.toString()
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          voucherType: voucherType === 'treatment' ? 'Behandlung' : 'Wertgutschein',
+          selection: selectionSummary,
+          design: activeDesign.label,
+          delivery: PICKUP_LABEL,
+          email: cleanEmail,
+          phone: cleanPhone,
+          botField
+        })
       });
 
-      if (!response.ok) {
+      const contentType = response.headers.get('content-type') || '';
+      if (!response.ok || !contentType.includes('application/json')) {
         throw new Error(`HTTP ${response.status}`);
       }
 
+      const data = (await response.json()) as { ok?: boolean; referenceId?: string };
+      if (!data?.ok) {
+        throw new Error('Unexpected response from voucher-order function');
+      }
+
+      setSubmittedEmail(cleanEmail);
+      setReferenceId(typeof data.referenceId === 'string' ? data.referenceId : '');
       setFormStatus('success');
       setEmail('');
       setPhone('');
@@ -338,15 +342,11 @@ const VoucherConfigurator: React.FC = () => {
       <div className="lg:col-span-6">
         <form
           ref={formRef}
-          name="gutschein"
-          method="POST"
-          action="/"
           aria-labelledby={headingId}
           noValidate
           onSubmit={handleEmailSubmit}
           className="bg-white rounded-2xl border border-brand-200/70 p-6 sm:p-8 luxury-card-shadow space-y-7"
         >
-          <input type="hidden" name="form-name" value="gutschein" />
           <p className="visually-hidden" aria-hidden="true">
             <label>
               Nicht ausfüllen:
@@ -713,7 +713,10 @@ const VoucherConfigurator: React.FC = () => {
                   <div>
                     <p className="font-semibold">Vielen Dank für deine Gutschein-Anfrage!</p>
                     <p className="text-xs text-accent-800 mt-1">
-                      Wir melden uns schnellstmöglich zur Abholung im Studio bei dir.
+                      Wir haben eine Bestätigung an{' '}
+                      <span className="font-semibold">{submittedEmail || 'deine E-Mail-Adresse'}</span>{' '}
+                      gesendet
+                      {referenceId ? ` (Referenz: ${referenceId})` : ''} und melden uns schnellstmöglich zur Abholung im Studio bei dir.
                     </p>
                   </div>
                 </div>

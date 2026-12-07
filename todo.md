@@ -24,5 +24,5 @@ Planned boutique-spa UI/UX additions to elevate **Schwesterherz** into a bespoke
 - [ ] **7. Sticky Mobile Action Bar & Seamless Page Transitions**
   - Add a safe-area-padded sticky mobile bottom bar (`[Call] · [WhatsApp] · [Book Now]`) after scrolling past the hero, paired with native `View Transitions API` route transitions and tactile hover/press micro-interactions.
 
-- [ ] **8. Gift Voucher v2 Upgrade (Personalization + PDF + Dual Email Notifications)**
-  - Re-enable optional recipient/sender/special message personalization (`+ 8,50 €` add-on), display exact treatment & pickup total pricing, add instant digital PDF download, and wire a Netlify Function to send both the studio order alert and buyer order-acknowledgement email.
+- [ ] **8. Gift Voucher v2 Upgrade (Personalization + Exact Pricing + Digital PDF)**
+  - Re-enable optional recipient/sender/special message personalization (`+ 8,50 €` add-on), display exact treatment & pickup total pricing, and add instant digital PDF download. *(Resend dual email notifications — buyer acknowledgement + studio alert — are already completed in `netlify/functions/voucher-order.ts`.)*
