@@ -2,7 +2,6 @@ import React, { useState, useRef, useId } from 'react';
 import {
   Gift,
   Sparkles,
-  MessageCircle,
   Mail,
   Check,
   MapPin,
@@ -130,8 +129,6 @@ const VoucherConfigurator: React.FC = () => {
     return lines.join('\n');
   };
 
-  const phoneDigits = CONTACT_INFO.phone.replace(/[^\d]/g, '');
-  const whatsappUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(buildSummaryText())}`;
   const mailtoUrl = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(
     `Gutschein-Anfrage: ${selectionSummary}`
   )}&body=${encodeURIComponent(buildSummaryText())}`;
@@ -160,18 +157,6 @@ const VoucherConfigurator: React.FC = () => {
       return 'Bitte gib eine gültige Telefonnummer ein.';
     }
     return undefined;
-  };
-
-  const handleWhatsAppClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (voucherType === 'amount') {
-      const customAmtErr = validateCustomAmount(customAmount);
-      if (customAmtErr) {
-        e.preventDefault();
-        setTouched((prev) => ({ ...prev, customAmount: true }));
-        setErrors((prev) => ({ ...prev, customAmount: customAmtErr }));
-        document.getElementById(customAmountId)?.focus();
-      }
-    }
   };
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
@@ -324,8 +309,8 @@ const VoucherConfigurator: React.FC = () => {
         {/* Trust Strip */}
         <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-stone-600">
           <li className="flex items-center gap-2 bg-brand-50/80 border border-brand-200/60 rounded-xl px-3 py-2.5">
-            <MessageCircle size={15} className="text-accent-600 shrink-0" aria-hidden="true" />
-            <span>Sofort per WhatsApp anfragbar</span>
+            <Mail size={15} className="text-accent-600 shrink-0" aria-hidden="true" />
+            <span>Sofortige E-Mail-Bestätigung</span>
           </li>
           <li className="flex items-center gap-2 bg-brand-50/80 border border-brand-200/60 rounded-xl px-3 py-2.5">
             <Gift size={15} className="text-accent-600 shrink-0" aria-hidden="true" />
@@ -592,24 +577,9 @@ const VoucherConfigurator: React.FC = () => {
 
           {/* 4. Anfrage senden */}
           <div className="pt-2 border-t border-brand-200/70 space-y-5">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleWhatsAppClick}
-              className="w-full min-h-[48px] bg-accent-600 hover:bg-accent-700 text-white font-semibold text-base px-6 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-700"
-            >
-              <MessageCircle size={20} aria-hidden="true" />
-              Gutschein per WhatsApp anfragen
-            </a>
-
-            <div className="relative flex items-center justify-center">
-              <span className="border-t border-stone-200 w-full" aria-hidden="true" />
-              <span className="bg-white px-3 text-xs uppercase tracking-widest text-stone-500 shrink-0">
-                Oder direkt per E-Mail anfragen
-              </span>
-              <span className="border-t border-stone-200 w-full" aria-hidden="true" />
-            </div>
+            <h3 className="text-sm font-semibold text-brand-900 tracking-wide">
+              4. Anfrage per E-Mail senden
+            </h3>
 
             <div className="space-y-4">
               <div>
@@ -733,7 +703,7 @@ const VoucherConfigurator: React.FC = () => {
                     Direktversand derzeit nicht möglich
                   </p>
                   <p className="text-xs text-stone-700">
-                    Kein Problem — du kannst deine fertig vorbereitete Anfrage direkt über dein E-Mail-Programm oder per WhatsApp absenden:
+                    Kein Problem — du kannst deine fertig vorbereitete Anfrage direkt über dein E-Mail-Programm absenden:
                   </p>
                   <a
                     href={mailtoUrl}

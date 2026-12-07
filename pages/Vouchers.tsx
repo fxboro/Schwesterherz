@@ -15,7 +15,7 @@ const STEPS = [
     number: '02',
     icon: Send,
     title: '2. Anfragen',
-    text: 'Sende deinen Entwurf mit einem Klick per WhatsApp oder E-Mail an uns ab – alle Angaben sind bereits vollständig vorbereitet.'
+    text: 'Sende deinen Entwurf mit einem Klick per E-Mail an uns ab – du erhältst sofort eine Bestätigung mit allen Angaben.'
   },
   {
     number: '03',

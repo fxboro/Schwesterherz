@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, MessageCircle, MapPin, Mail, Instagram } from 'lucide-react';
+import { Menu, X, Phone, MapPin, Mail, Instagram } from 'lucide-react';
 import { NAV_ITEMS, FOOTER_NAV_ITEMS, CONTACT_INFO, BOOKING_URL } from '../constants';
-import Chatbot from './Chatbot';
 
 const Layout: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -58,11 +57,6 @@ const Layout: React.FC = () => {
           <div className="flex gap-4">
             <span className="flex items-center gap-2"><Phone size={14} /> {CONTACT_INFO.phone}</span>
             <span className="flex items-center gap-2 text-brand-200 opacity-80">Mo–Fr: 9-18 Uhr</span>
-          </div>
-          <div className="flex gap-4">
-             <a href={`https://wa.me/${CONTACT_INFO.phone.replace(/\s/g, '')}`} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1">
-               <MessageCircle size={14} /> WhatsApp
-             </a>
           </div>
         </div>
       </div>
@@ -346,20 +340,6 @@ const Layout: React.FC = () => {
           </div>
         </div>
       </footer>
-      
-      {/* Floating WhatsApp Button */}
-      <a 
-        href={`https://wa.me/${CONTACT_INFO.phone.replace(/\s/g, '')}`}
-        target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-6 right-6 bg-accent-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-transform hover:-translate-y-1 z-40 flex items-center justify-center hover:bg-accent-500 ring-2 ring-white/20"
-        aria-label="Chat via WhatsApp"
-      >
-        <MessageCircle size={32} />
-      </a>
-
-      {/* AI Chatbot */}
-      <Chatbot />
     </div>
   );
 };
