@@ -15,7 +15,7 @@
 ## Seiten & Inhalte
 - [Startseite](https://sh-pflegeoase.de/): Überblick über Studio, Hauptleistungen (Fußpflege, Wellness-Fußpflege, Shazay Head Spa Ritual), Kundenstimmen und Geschenkgutscheine.
 - [Leistungen](https://sh-pflegeoase.de/leistungen): Alle Behandlungsbereiche inklusive professioneller Fußpflege & Wohlfühlpflege, Wellness-Fußpflege, Shazay Head Spa Ritual, Kosmetik Behandlungen (*Glow Relax*, *Beauty Balance*, *Timeless Beauty*, *Wellnessextra*, *Männersache*) und Waxing.
-- [Pakete & Preise](https://sh-pflegeoase.de/preise): Detaillierte Pakete, Behandlungsabläufe und mobile Fußpflege-Konditionen (Anfahrtspauschalen).
+- [Pakete & Preise](https://sh-pflegeoase.de/pakete): Detaillierte Pakete, Behandlungsabläufe und mobile Fußpflege-Konditionen (Anfahrtspauschalen).
 - [Gutscheine](https://sh-pflegeoase.de/gutscheine): Interaktiver Geschenkgutschein-Konfigurator für Behandlungen oder Wertgutscheine ab 10 € (Abholung & Bezahlung im Studio in Neunkirchen-Seelscheid, Anfrage per E-Mail mit Bestätigung).
 - [Über uns](https://sh-pflegeoase.de/ueber-uns): Vorstellung des Teams (Tresor, Nenette und Marina Tomic) sowie Studio-Philosophie und Hygienestandards.
 - [Galerie](https://sh-pflegeoase.de/galerie): Impressionen aus dem Studio, Behandlungsräumen, Fußpflege und Shazay Head Spa.

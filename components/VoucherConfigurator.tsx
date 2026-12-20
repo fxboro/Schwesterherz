@@ -107,7 +107,7 @@ const VoucherConfigurator: React.FC = () => {
   const selectionSubtitle =
     voucherType === 'treatment'
       ? activeTreatment.subtitle
-      : 'Frei einlösbar für alle Fußpflege-, Kosmetik- und Head-Spa-Behandlungen';
+      : 'Frei einlösbar für alle Fußpflege-, Kosmetik-, Waxing- und Head-Spa-Behandlungen';
 
   const resetSubmissionStatus = () => {
     if (formStatus !== 'idle') {

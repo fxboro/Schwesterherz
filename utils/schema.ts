@@ -178,8 +178,8 @@ export function buildPackagesSchema(): Record<string, unknown> {
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": `${SITE_URL}/preise#webpage`,
-        "url": `${SITE_URL}/preise`,
+        "@id": `${SITE_URL}/pakete#webpage`,
+        "url": `${SITE_URL}/pakete`,
         "name": "Pakete & Preise | Schwesterherz",
         "description":
           "Übersicht unserer Pflegepakete und Preise für medizinische Fußpflege, Kosmetik Behandlungen, Männer-Grooming, Wellness und das Shazay Head Spa Ritual.",
@@ -206,7 +206,7 @@ export function buildPackagesSchema(): Record<string, unknown> {
       },
       buildBreadcrumbSchema([
         { name: "Startseite", path: "/" },
-        { name: "Pakete & Preise", path: "/preise" },
+        { name: "Pakete & Preise", path: "/pakete" },
       ]),
     ],
   };

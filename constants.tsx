@@ -21,7 +21,7 @@ export const BOOKING_URL = "https://terminpanda.de/anbieter/SchwesterherzDeineOa
 export const NAV_ITEMS: NavItem[] = [
   { label: "Start", path: "/" },
   { label: "Leistungen", path: "/leistungen" },
-  { label: "Pakete", path: "/preise" },
+  { label: "Pakete", path: "/pakete" },
   { label: "Gutscheine", path: "/gutscheine" },
 ];
 
@@ -453,6 +453,21 @@ export const VOUCHER_TREATMENTS: VoucherTreatment[] = [
     id: "maennerkosmetik",
     title: "Männerkosmetik – Business Grooming",
     subtitle: "Tiefenreinigung, Massage & wohltuende Pflege"
+  },
+  {
+    id: "professionelle-fusspflege",
+    title: "Professionelle Fußpflege & Wohlfühlpflege",
+    subtitle: "Sorgfältige Nagel- & Hornhautpflege inkl. wohltuendem Fußbad"
+  },
+  {
+    id: "kosmetische-fusspflege",
+    title: "Kosmetische Fußpflege",
+    subtitle: "Sanfte Fußpflege mit Nagellack oder langanhaltendem Shellac"
+  },
+  {
+    id: "waxing",
+    title: "Waxing",
+    subtitle: "Sanfte Haarentfernung inkl. 15 Min. Entspannungsmassage"
   }
 ];
 

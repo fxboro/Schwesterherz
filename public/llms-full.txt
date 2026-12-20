@@ -88,6 +88,9 @@ Flexible Fußpflege vor Ort:
   - Wellness-Fußpflege (Pflegendes Spa-Ritual mit Aromatherapie-Massage)
   - Kosmetik Behandlung (Individuelle Gesichtspflege für strahlende Haut)
   - Männerkosmetik – Business Grooming (Tiefenreinigung, Massage & wohltuende Pflege)
+  - Professionelle Fußpflege & Wohlfühlpflege (Sorgfältige Nagel- & Hornhautpflege inkl. wohltuendem Fußbad)
+  - Kosmetische Fußpflege (Sanfte Fußpflege mit Nagellack oder langanhaltendem Shellac)
+  - Waxing (Sanfte Haarentfernung inkl. 15 Min. Entspannungsmassage)
 - **Wertgutscheine**: Preset-Werte `30 €`, `50 €`, `75 €`, `100 €`, `150 €` oder individueller Betrag ab `10 €`.
 - **Kartendesigns**: *Champagner & Kaschmir*, *Espresso & Gold*, *Salbei & Ruhe*.
 - **Ablauf & Gültigkeit**: Anfrage direkt über das Formular auf `/gutscheine` (mit automatischer E-Mail-Bestätigung und Referenznummer `SH-...`); Abholung als gedruckte Geschenkkarte und Bezahlung vor Ort in Neunkirchen-Seelscheid. Gutscheine sind **3 Jahre gültig**.

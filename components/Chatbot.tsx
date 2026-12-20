@@ -101,7 +101,7 @@ const Chatbot: React.FC = () => {
         role="region"
         aria-label="Schwesterherz KI Chat"
         aria-hidden={!isOpen}
-        {...(!isOpen ? ({ inert: '' } as any) : {})}
+        inert={!isOpen}
         onKeyDown={(e) => {
           if (e.key === 'Escape' && isOpen) setIsOpen(false);
         }}

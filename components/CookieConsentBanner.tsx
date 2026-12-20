@@ -40,7 +40,10 @@ const CookieConsentBanner: React.FC = () => {
       !('switch' in HTMLInputElement.prototype)
     ) {
       switchPolyfillRequested = true;
-      import('input-switch-polyfill').catch(() => {
+      Promise.all([
+        import('input-switch-polyfill/input-switch-polyfill.css'),
+        import('input-switch-polyfill'),
+      ]).catch(() => {
         switchPolyfillRequested = false;
       });
     }
@@ -116,12 +119,13 @@ const CookieConsentBanner: React.FC = () => {
     };
   }, [closePreferences]);
 
-  const formattedUpdatedAt = preferences.updatedAt
-    ? new Intl.DateTimeFormat('de-DE', {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-      }).format(new Date(preferences.updatedAt))
-    : null;
+  const formattedUpdatedAt =
+    preferences.updatedAt && !Number.isNaN(Date.parse(preferences.updatedAt))
+      ? new Intl.DateTimeFormat('de-DE', {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        }).format(new Date(preferences.updatedAt))
+      : null;
 
   return (
     <>
@@ -129,7 +133,7 @@ const CookieConsentBanner: React.FC = () => {
       {!hasMadeChoice && !isPreferencesOpen && (
         <aside
           aria-label="Cookie- und Datenschutzeinstellungen"
-          className="fixed inset-x-0 bottom-0 sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-md z-50 bg-white border-t sm:border border-brand-200 sm:rounded-2xl shadow-2xl px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6"
+          className="fixed inset-x-0 bottom-0 sm:bottom-5 sm:right-5 sm:left-auto sm:max-w-md z-50 bg-white border-t sm:border border-brand-200 sm:rounded-2xl shadow-2xl px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6"
         >
           <div className="flex items-start gap-3 mb-3">
             <div className="w-9 h-9 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center shrink-0">

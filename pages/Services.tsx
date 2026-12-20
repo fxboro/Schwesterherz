@@ -139,7 +139,7 @@ const Services: React.FC = () => {
                   >
                     Termin buchen &rarr;
                   </a>
-                  <Link to="/preise" className="text-brand-900 font-bold hover:text-brand-700 inline-flex items-center gap-2 border-b border-brand-300 pb-1 hover:border-brand-500 transition-colors">
+                  <Link to="/pakete" className="text-brand-900 font-bold hover:text-brand-700 inline-flex items-center gap-2 border-b border-brand-300 pb-1 hover:border-brand-500 transition-colors">
                     Zum Paket &rarr;
                   </Link>
                 </div>
@@ -249,7 +249,7 @@ const Services: React.FC = () => {
                   Termin buchen &rarr;
                 </a>
                 <Link 
-                  to="/preise" 
+                  to="/pakete" 
                   className="text-brand-900 font-bold hover:text-brand-700 inline-flex items-center gap-2 border-b border-brand-300 pb-1 hover:border-brand-500 transition-colors"
                 >
                   Zu allen Paketen &rarr;

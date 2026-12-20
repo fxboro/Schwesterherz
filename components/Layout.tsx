@@ -44,7 +44,7 @@ const Layout: React.FC = () => {
   }, [isMenuOpen]);
 
   return (
-    <div className="min-h-screen flex flex-col font-sans text-stone-800 bg-stone-50">
+    <div className="min-h-screen flex flex-col overflow-x-clip font-sans text-stone-800 bg-stone-50">
       {/* Skip to Content — Accessibility */}
       <a 
         href="#main-content" 
@@ -76,14 +76,21 @@ const Layout: React.FC = () => {
           <NavLink
             to="/"
             onClick={() => setIsMenuOpen(false)}
-            className="flex flex-col lg:justify-self-start group shrink-0 min-w-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700"
+            className="flex items-center lg:justify-self-start shrink-0 rounded-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-brand-800"
           >
-            <span className="text-[1.65rem] sm:text-[2rem] font-display font-semibold text-brand-900 tracking-wide leading-none">
-              Schwesterherz
-            </span>
-            <span className="text-[0.55rem] sm:text-[0.6rem] text-brand-500/85 font-normal tracking-wider uppercase mt-0.5 group-hover:text-brand-700 transition-colors truncate">
-              Deine Oase für Schönheit & Entspannung
-            </span>
+            <img
+              src="/images/schwesterherz-logo-nav-2x.png"
+              srcSet="/images/schwesterherz-logo-nav-1x.png 1x, /images/schwesterherz-logo-nav-2x.png 2x"
+              alt="Schwesterherz – Deine Oase für Schönheit & Entspannung"
+              width={626}
+              height={200}
+              decoding="async"
+              className={`brand-logo-nav block aspect-[626/200] w-auto object-contain object-left transition-[height,opacity] duration-300 hover:opacity-85 ${
+                scrolled
+                  ? 'h-[clamp(2.55rem,2.25rem+1vw,3.35rem)] max-w-[210px] sm:max-w-none'
+                  : 'h-[clamp(2.9rem,2.45rem+1.6vw,4.35rem)] max-w-[235px] sm:max-w-none'
+              }`}
+            />
           </NavLink>
 
           {/* Center Zone: Evenly Spaced Primary Navigation */}
@@ -151,7 +158,7 @@ const Layout: React.FC = () => {
               : 'opacity-0 -translate-y-2 pointer-events-none'
           }`}
           aria-hidden={!isMenuOpen}
-          {...(!isMenuOpen ? ({ inert: '' } as any) : {})}
+          inert={!isMenuOpen}
         >
           {NAV_ITEMS.map((item) => (
             <NavLink
@@ -214,9 +221,22 @@ const Layout: React.FC = () => {
       <footer className="bg-brand-950 text-brand-100 pt-16 pb-10 border-t border-brand-900">
         <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-y-10 gap-x-8 lg:gap-x-10">
           <div className="sm:col-span-2 lg:col-span-3">
-            <div className="mb-5">
-              <h3 className="text-3xl font-display font-semibold text-brand-200 leading-tight">Schwesterherz</h3>
-              <p className="text-[0.65rem] sm:text-[0.7rem] text-brand-400/90 font-normal tracking-wide mt-0.5">Deine Oase für Schönheit &amp; Entspannung</p>
+            <div className="mb-2.5 pb-2 border-b border-brand-900/70">
+              <Link
+                to="/"
+                className="inline-flex items-center rounded-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-brand-300"
+              >
+                <img
+                  src="/images/schwesterherz-logo-footer-2x.png"
+                  srcSet="/images/schwesterherz-logo-footer-1x.png 1x, /images/schwesterherz-logo-footer-2x.png 2x"
+                  alt="Schwesterherz – Deine Oase für Schönheit & Entspannung"
+                  width={626}
+                  height={200}
+                  loading="lazy"
+                  decoding="async"
+                  className="brand-logo-footer block aspect-[626/200] h-[clamp(3.15rem,2.65rem+1.5vw,4.25rem)] w-auto max-w-full object-contain object-left transition-opacity duration-300 hover:opacity-90"
+                />
+              </Link>
             </div>
             <p className="mb-6 text-brand-200/85 text-sm leading-relaxed text-pretty max-w-md">
               Dein Wohlfühlstudio für professionelle Fußpflege, Kosmetik und exklusive Wellnessbehandlungen in Neunkirchen-Seelscheid. Wir verbinden Schönheit, Pflege und Entspannung in einer persönlichen Wohlfühlatmosphäre.
@@ -255,6 +275,20 @@ const Layout: React.FC = () => {
                   </NavLink>
                 </li>
               ))}
+              <li>
+                <NavLink
+                  to="/gutscheine"
+                  className={({ isActive }) =>
+                    `inline-flex items-center py-0.5 transition-all duration-200 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-300 ${
+                      isActive
+                        ? 'text-white font-semibold underline underline-offset-4 decoration-brand-400'
+                        : 'text-brand-200/80 hover:text-white hover:translate-x-0.5'
+                    }`
+                  }
+                >
+                  Gutscheine
+                </NavLink>
+              </li>
             </ul>
           </nav>
 
@@ -333,9 +367,22 @@ const Layout: React.FC = () => {
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 md:px-8 mt-12 pt-8 border-t border-brand-900/80 text-center text-xs text-brand-400/70 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-6">
-          <span>© {new Date().getFullYear()} Schwesterherz. Alle Rechte vorbehalten.</span>
+          <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3">
+            <span>© {new Date().getFullYear()} Schwesterherz. Alle Rechte vorbehalten.</span>
+            <span className="hidden sm:inline text-brand-700" aria-hidden="true">·</span>
+            <span>
+              Design &amp; build by{' '}
+              <a
+                href="https://chimadev.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-300/90 hover:text-white underline underline-offset-4 decoration-accent-500/80 hover:decoration-accent-400 font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300 rounded-sm"
+              >
+                chimadev.com
+              </a>
+            </span>
+          </div>
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
-             <Link to="/gutscheine" className="text-brand-300/80 hover:text-white transition-all duration-300 hover:underline decoration-accent-500 underline-offset-4 font-medium tracking-wide">Gutscheine</Link>
              <Link to="/kunden-erfassungsbogen" className="text-brand-300/80 hover:text-white transition-all duration-300 hover:underline decoration-accent-500 underline-offset-4 font-medium tracking-wide">Kunden-Erfassungsbogen</Link>
              <Link to="/impressum" className="text-brand-300/80 hover:text-white transition-all duration-300 hover:underline decoration-accent-500 underline-offset-4 font-medium tracking-wide">Impressum</Link>
              <Link to="/datenschutz" className="text-brand-300/80 hover:text-white transition-all duration-300 hover:underline decoration-accent-500 underline-offset-4 font-medium tracking-wide">Datenschutz</Link>
